@@ -1,0 +1,29 @@
+---
+import Layout from "../layouts/Layout.astro";
+import { gallery } from "../data/gallery.js";
+---
+<Layout title="Galerie — ASTROPACK">
+  <section class="container-page py-20">
+    <p class="text-sm font-semibold text-indigo-300">APERÇU DES DONNÉES</p>
+    <h1 class="mt-2 text-5xl font-black tracking-tight sm:text-6xl">Galerie astro.</h1>
+    <p class="mt-5 max-w-2xl text-lg leading-8 text-white/55">
+      Chaque fiche présente le type de données disponible dans les packs : objet, matériel et durée d'acquisition.
+    </p>
+
+    <div class="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+      {gallery.map((item) => (
+        <article class="card group overflow-hidden">
+          <img src={item.image} alt={item.title} class="aspect-[4/3] w-full object-cover transition duration-500 group-hover:scale-105" loading="lazy" />
+          <div class="p-5">
+            <h2 class="text-lg font-bold">{item.title}</h2>
+            <p class="mt-2 text-sm leading-6 text-white/50">{item.description}</p>
+            <div class="mt-5 border-t border-white/10 pt-4 text-xs leading-5 text-white/45">
+              <p><strong class="text-white/70">Matériel :</strong> {item.gear}</p>
+              <p class="mt-1"><strong class="text-white/70">Acquisition :</strong> {item.exposure}</p>
+            </div>
+          </div>
+        </article>
+      ))}
+    </div>
+  </section>
+</Layout>

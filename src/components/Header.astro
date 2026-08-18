@@ -1,0 +1,43 @@
+---
+const socials = [
+  { label: "Instagram", href: "https://instagram.com/VOTRE_PSEUDO" },
+  { label: "YouTube", href: "https://youtube.com/@VOTRE_PSEUDO" },
+  { label: "TikTok", href: "https://tiktok.com/@VOTRE_PSEUDO" },
+  { label: "Discord", href: "https://discord.gg/VOTRE_INVITATION" }
+];
+---
+<header class="sticky top-0 z-50 border-b border-white/10 bg-[#050711]/80 backdrop-blur-xl">
+  <nav class="container-page flex min-h-16 items-center justify-between gap-4">
+    <a href={import.meta.env.BASE_URL} class="font-black tracking-tight text-white">
+      ASTRO<span class="text-indigo-400">PACK</span>
+    </a>
+
+    <div class="hidden items-center gap-6 md:flex">
+      <a href={import.meta.env.BASE_URL} class="text-sm text-white/70 hover:text-white">Accueil</a>
+      <a href={`${import.meta.env.BASE_URL}packs`} class="text-sm text-white/70 hover:text-white">Packs</a>
+      <a href={`${import.meta.env.BASE_URL}galerie`} class="text-sm text-white/70 hover:text-white">Galerie</a>
+      <a href={`${import.meta.env.BASE_URL}donation`} class="text-sm text-white/70 hover:text-white">Donation</a>
+    </div>
+
+    <div class="hidden items-center gap-2 lg:flex">
+      {socials.map((social) => (
+        <a href={social.href} target="_blank" rel="noreferrer" aria-label={social.label}
+           class="rounded-lg border border-white/10 px-3 py-2 text-xs text-white/70 hover:bg-white/10 hover:text-white">
+          {social.label}
+        </a>
+      ))}
+    </div>
+
+    <details class="relative md:hidden">
+      <summary class="cursor-pointer list-none rounded-lg border border-white/10 px-3 py-2 text-sm">Menu</summary>
+      <div class="absolute right-0 mt-2 w-56 rounded-2xl border border-white/10 bg-[#0a0d19] p-3 shadow-2xl">
+        <div class="grid gap-1">
+          <a class="rounded-lg px-3 py-2 hover:bg-white/10" href={import.meta.env.BASE_URL}>Accueil</a>
+          <a class="rounded-lg px-3 py-2 hover:bg-white/10" href={`${import.meta.env.BASE_URL}packs`}>Packs</a>
+          <a class="rounded-lg px-3 py-2 hover:bg-white/10" href={`${import.meta.env.BASE_URL}galerie`}>Galerie</a>
+          <a class="rounded-lg px-3 py-2 hover:bg-white/10" href={`${import.meta.env.BASE_URL}donation`}>Donation</a>
+        </div>
+      </div>
+    </details>
+  </nav>
+</header>

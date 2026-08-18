@@ -1,0 +1,64 @@
+---
+import Layout from "../layouts/Layout.astro";
+import { gallery } from "../data/gallery.js";
+---
+<Layout title="ASTROPACK — Astrophotographie" description="Packs d'images astronomiques pour apprendre à stacker et traiter.">
+  <section class="container-page relative overflow-hidden py-20 sm:py-28">
+    <div class="max-w-4xl">
+      <span class="mb-5 inline-flex rounded-full border border-indigo-400/20 bg-indigo-400/10 px-3 py-1 text-xs font-semibold text-indigo-300">ASTROPHOTOGRAPHIE • DATA • TRAITEMENT</span>
+      <h1 class="text-5xl font-black tracking-tight text-white sm:text-7xl">
+        Apprends à révéler<br /><span class="text-indigo-400">les détails du ciel.</span>
+      </h1>
+      <p class="mt-6 max-w-2xl text-lg leading-8 text-white/60">
+        Des données astrophotographiques réalistes pour t'entraîner au stacking, au traitement et à la récupération de détails — dans de bonnes comme de mauvaises conditions.
+      </p>
+      <div class="mt-8 flex flex-wrap gap-3">
+        <a href={`${import.meta.env.BASE_URL}packs`} class="btn-primary">Découvrir les packs</a>
+        <a href={`${import.meta.env.BASE_URL}galerie`} class="btn-secondary">Voir la galerie</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="container-page py-10">
+    <div class="mb-7 flex items-end justify-between gap-4">
+      <div>
+        <p class="text-sm font-semibold text-indigo-300">REJOINS LA COMMUNAUTÉ</p>
+        <h2 class="section-title mt-1">Suivre le projet</h2>
+      </div>
+    </div>
+    <div class="grid grid-cols-2 gap-3 sm:grid-cols-4">
+      <a class="card p-5 hover:-translate-y-1 hover:bg-white/[0.07]" href="https://instagram.com/VOTRE_PSEUDO" target="_blank" rel="noreferrer"><b>Instagram</b><p class="mt-1 text-xs text-white/45">Photos & coulisses</p></a>
+      <a class="card p-5 hover:-translate-y-1 hover:bg-white/[0.07]" href="https://youtube.com/@VOTRE_PSEUDO" target="_blank" rel="noreferrer"><b>YouTube</b><p class="mt-1 text-xs text-white/45">Tutoriels & tests</p></a>
+      <a class="card p-5 hover:-translate-y-1 hover:bg-white/[0.07]" href="https://tiktok.com/@VOTRE_PSEUDO" target="_blank" rel="noreferrer"><b>TikTok</b><p class="mt-1 text-xs text-white/45">Formats courts</p></a>
+      <a class="card p-5 hover:-translate-y-1 hover:bg-white/[0.07]" href="https://discord.gg/VOTRE_INVITATION" target="_blank" rel="noreferrer"><b>Discord</b><p class="mt-1 text-xs text-white/45">Échanger & progresser</p></a>
+    </div>
+  </section>
+
+  <section class="container-page py-16">
+    <div class="mb-8 flex items-end justify-between">
+      <div><p class="text-sm font-semibold text-indigo-300">APERÇU</p><h2 class="section-title mt-1">Quelques données</h2></div>
+      <a href={`${import.meta.env.BASE_URL}galerie`} class="text-sm text-white/50 hover:text-white">Toute la galerie →</a>
+    </div>
+    <div class="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+      {gallery.slice(0, 3).map((item) => (
+        <article class="card overflow-hidden">
+          <img src={item.image} alt={item.title} class="aspect-[4/3] w-full object-cover" loading="lazy" />
+          <div class="p-5">
+            <h3 class="font-bold">{item.title}</h3>
+            <p class="mt-2 text-sm leading-6 text-white/50">{item.description}</p>
+          </div>
+        </article>
+      ))}
+    </div>
+  </section>
+
+  <section class="container-page py-10">
+    <div class="card relative overflow-hidden p-7 sm:p-10">
+      <div class="absolute -right-24 -top-24 h-64 w-64 rounded-full bg-indigo-500/15 blur-3xl"></div>
+      <p class="relative max-w-4xl text-xl font-semibold leading-8 text-white sm:text-2xl">
+        "Entraîne-toi à traiter et/ou stacker des images avec les meilleures images possibles et d'autres dans de mauvaises conditions pour montrer que c'est possible avec tout matériel."
+      </p>
+      <a href={`${import.meta.env.BASE_URL}packs`} class="btn-primary relative mt-7">Voir les packs</a>
+    </div>
+  </section>
+</Layout>
